@@ -1,0 +1,2 @@
+# Only Windows needs this. It holds the time zone data that Mac and Linux already have.
+tzdata; sys_platform == "win32"

@@ -1,8 +1,21 @@
 # Small business AI agents
 
-These are the instructions behind seven AI agents I set up in November and December 2026. Most of them work for a landscaping and contracting company, where they watch the inbox, the books and the billing. Two of them work for me.
+These are seven AI agents I set up in November and December 2026. The repo has their instructions, plus Python code and tests for the rules they follow. Most of them work for a landscaping and contracting company, where they watch the inbox, the books and the billing. Two of them work for me.
 
 All but one of these agents only read, check and report. The invoice agent is the exception. It was built to send invoices to customers. It is on hold while I replace it, and what happened there is the most useful part of this repo. If you only read one file, read [the invoice agent](agents/5-invoice-agent.md).
+
+## Try it
+
+You need Python 3.11 or newer. There are no accounts or keys, and all the data is made up.
+
+```
+python demo.py
+python -m unittest
+```
+
+On Windows, run `pip install -r requirements.txt` first. It adds the time zone data that Windows does not have.
+
+The demo shows the invoice agent on a normal day, the December cleanup played again, a mail check with a trick in it and the missed run check.
 
 ## The agents
 
@@ -41,12 +54,34 @@ A yes covers one item. It does not carry over to the next one.
 - **Runs get missed.** Some agents only ran while the app was open on my PC. The invoice agent had to be safe to run late, so it checked what was already billed before it made anything.
 - **Fewer messages work better.** I folded two hourly watches into one mail check that posts nothing when nothing is new.
 
-There is still a gap. Three books reviews in December stopped partway and never wrote a report. The next thing to add is a check that tells me when a run did not finish.
+Three books reviews in December stopped partway and never wrote a report. That is why this repo now has a missed run check. Every run writes a line when it starts and a line when it ends, even when it has nothing to say. The check looks for the newest run that was due and tells me if it failed, never started or never finished.
+
+## What the code does
+
+| File | What it holds |
+|---|---|
+| [invoice_agent.py](small_agents/invoice_agent.py) | The plan, the limit, the bulk edit check and the two approvals |
+| [books_agents.py](small_agents/books_agents.py) | The books review, the weekly job list and the waiting to send list |
+| [mail_agents.py](small_agents/mail_agents.py) | The mail check and the reply watch |
+| [role_scan.py](small_agents/role_scan.py) | The new role scan and its record of roles already shown |
+| [run_log.py](small_agents/run_log.py) | The run log and the missed run check |
+| [books.py](small_agents/books.py) | A made-up accounting system that can lose its connection on purpose |
+| [samples.py](small_agents/samples.py) | The made-up data |
+
+The idea is the same in every file. The model can read and suggest. The code decides what is allowed.
+
+## What the tests cover, and what they do not
+
+There are 91 tests. Each agent has one for its original job and more for the things that could break it. Some examples are a lost connection, a run that stops halfway, the same item twice, an email that gives orders, a fake address, an odd cent and the days when clocks change.
+
+The tests were checked too. The rules in the code were broken on purpose, 56 different ways, and the tests caught all 56.
+
+The tests check code on fixed sample data. A simple stand-in plays the part of Claude, so they do not measure how well a model reads a real email or judges a real job posting. The live agents run from their instructions and not from this code. The code is a working model of their rules.
 
 ## How I built them
 
-I built these with Claude and Claude Code. They run as scheduled tasks connected to Gmail and QuickBooks Online. I decided what each agent should do, set its limits and changed it when it got something wrong. Claude drafted most of the instruction text from what I asked for. There is no custom code in this repo.
+I built these with Claude and Claude Code. They run as scheduled tasks connected to Gmail and QuickBooks Online. I decided what each agent should do, set its limits and changed it when it got something wrong. Claude drafted most of the instruction text and wrote the code and tests from what I asked for.
 
 ## About the details
 
-I rewrote the instructions to take out names, amounts and account details. Text in square brackets is a placeholder. Every sample output is made up.
+I rewrote the instructions to take out names, amounts and account details. Text in square brackets is a placeholder. Every name, number and sample in this repo is made up.

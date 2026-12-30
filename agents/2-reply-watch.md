@@ -12,6 +12,8 @@ Waits for one reply that is holding up work. It tells me when the reply lands an
 
 I used these for paperwork that had to arrive before a contract could move, like insurance certificates.
 
+The rules are also written as [code](../small_agents/mail_agents.py) with [tests](../tests/test_mail_agents.py).
+
 ## Instructions
 
 > Watch for a reply from [COMPANY] about [DOCUMENT]. We asked for it on [DATE].

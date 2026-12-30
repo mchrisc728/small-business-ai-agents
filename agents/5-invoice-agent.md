@@ -58,10 +58,21 @@ This sample is made up. It shows the kind of report it gave when it stopped.
 >
 > Which of these should get a deposit invoice?
 
+## How the code version works
+
+The [Python version](../small_agents/invoice_agent.py) has three steps, and each one needs the one before it.
+
+1. **Plan.** It lists accepted estimates that have no invoice. It changes nothing. If more than five qualify, or if three or more changed within two minutes, it stops and says why.
+2. **Draft.** It makes one invoice after I say yes to that item. It checks the books again first. If the answer from the system is unclear, it never tries twice.
+3. **Send.** It emails one invoice after a second yes, and only to the address on file.
+
+A yes is tied to the job, the amount and the address. If any of those change, the yes no longer works. The [tests](../tests/test_invoice_agent.py) play the December cleanup again with made-up numbers and check that nothing gets made or sent.
+
 ## What I would do differently
 
 - **Use the right date.** The date a record last changed is not the date a customer said yes.
-- **Check for duplicates before counting.** The limit counted estimates that were already billed, so the hold never cleared by itself.
+- **Check for duplicates before counting.** The limit counted estimates that were already billed, so the hold never cleared by itself. The code version takes those out first.
+- **Do not rely on one limit.** A cleanup of four estimates would have slipped under it. The code version also looks for changes made close together.
 - **Start without sending.** I would let an agent prove itself on a list before it can act.
 
 ## What is replacing it

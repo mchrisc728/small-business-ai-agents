@@ -10,6 +10,8 @@ Refreshes one page of open jobs and open estimates on Sunday evening, so Monday 
 | **May not** | Reply, send or change anything in the books or the mail |
 | **My part** | I pick what to follow up on and send it |
 
+The rules are also written as [code](../small_agents/books_agents.py) with [tests](../tests/test_books_agents.py).
+
 ## Instructions
 
 > Refresh the list of jobs and open estimates for [COMPANY] so that Monday starts current. Read each job at its source and look for anything newer than last week.

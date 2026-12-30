@@ -10,6 +10,8 @@ Finds new job postings every morning, checks them against my rules and lists eve
 | **May not** | Apply, fill in forms, sign in, make accounts or email anyone |
 | **My part** | I answer with the numbers worth a closer look |
 
+The rules are also written as [code](../small_agents/role_scan.py) with [tests](../tests/test_role_scan.py).
+
 ## Instructions
 
 > Find newly posted roles that fit my rules and list all of them. I pick from the list.
@@ -23,7 +25,7 @@ Finds new job postings every morning, checks them against my rules and lists eve
 >
 > **Only new roles.** Use postings from the last seven days, with the last 24 hours first. Check the date and that the role is still open on the posting's own page. If there is no date, say so.
 >
-> **Do not repeat.** Read the record of roles already shown before you start. The same role from a second recruiter is a repeat. After you post, add each new role to the record.
+> **Do not repeat.** Read the record of roles already shown before you start. Read the last list you posted too, in case that run stopped before it saved. If the record exists and cannot be read, say so and do not list everything again. The same role from a second recruiter is a repeat. After you post, add each new role to the record.
 >
 > **How to write it.** Start with how many fit and which one to look at first. Then list every role with no limit, best first in each group. Give each role one line with the title, the company, the pay, the date and the one catch if there is one. At the end, say how many you left out and why.
 >

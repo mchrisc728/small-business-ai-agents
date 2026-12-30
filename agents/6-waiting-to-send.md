@@ -12,6 +12,8 @@ Lists every invoice, estimate and draft that is ready to go out. I send them mys
 
 This is taking the place of the [invoice agent](5-invoice-agent.md).
 
+The rules are also written as [code](../small_agents/books_agents.py) with [tests](../tests/test_books_agents.py).
+
 ## Instructions
 
 > List everything at [COMPANY] that is waiting to be sent, so I can send it myself today. You never send anything.

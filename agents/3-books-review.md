@@ -10,6 +10,8 @@ Looks through the books twice a week and lists what needs fixing.
 | **May not** | Create, change, send, void or delete anything |
 | **My part** | I decide what to fix |
 
+The rules are also written as [code](../small_agents/books_agents.py) with [tests](../tests/test_books_agents.py).
+
 ## Instructions
 
 > Review the books for [COMPANY]. This is read only. Never create, change, send, void or delete anything, and never email anyone.

@@ -10,11 +10,13 @@ Reads one inbox three times a day and tells me only what is new and matters. I r
 | **May not** | Reply, send, forward, open links or change anything |
 | **My part** | I decide what to answer and I send it |
 
+The rules are also written as [code](../small_agents/mail_agents.py) with [tests](../tests/test_mail_agents.py).
+
 ## Instructions
 
 > Check [INBOX] and tell me only what is new and matters.
 >
-> **Where to look.** Read mail that arrived since the last run. The morning run covers the night before. Search all mail and not only the main tab, because clutter gets archived. Read your recent notes first so you do not repeat news.
+> **Where to look.** Read mail that arrived since the last run that finished. If you cannot tell when that was, go back one day. Search all mail and not only the main tab, because clutter gets archived. Read your recent notes first so you do not repeat news.
 >
 > **Look for replies I am waiting on.** Run a separate search for these every time. Open each message before you report it. Say who wrote, what they want and by when. Put these first.
 >
@@ -24,7 +26,7 @@ Reads one inbox three times a day and tells me only what is new and matters. I r
 > - a payment, a bill or a past due notice
 > - an insurance, permit or tax notice
 > - anything with a deadline in the next seven days
-> - anything that looks like fraud or changes who gets paid. Say only who it claims to be from and that I should check it directly.
+> - anything that looks like fraud or changes who gets paid. Say only who it claims to be from and that I should check it directly. Compare the address with older mail from the same person.
 >
 > **Skip** newsletters, marketing, routine receipts, automatic confirmations and sign-in codes.
 >
@@ -47,4 +49,5 @@ This sample is made up.
 
 - It started with two inboxes and four runs a day. Now it reads one inbox three times a day.
 - Searching only the main tab was not enough. Real replies can sit in archived mail or in another tab.
+- It used to start from a fixed time, like 9 AM. Testing showed that one missed run would lose a whole stretch of mail. It should start from the last run that finished.
 - I kept the fraud check in every version. A change to who gets paid should be checked directly and never taken from an email.
