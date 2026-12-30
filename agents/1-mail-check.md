@@ -16,7 +16,7 @@ The rules are also written as [code](../small_agents/mail_agents.py) with [tests
 
 > Check [INBOX] and tell me only what is new and matters.
 >
-> **Where to look.** Read mail that arrived since the last run that finished. If you cannot tell when that was, go back one day. Search all mail and not only the main tab, because clutter gets archived. Read your recent notes first so you do not repeat news.
+> **Where to look.** On every run, read all the mail from the last 24 hours, because an earlier run may have failed. Search all mail and not only the main tab, because clutter gets archived. Read your recent notes first so you do not repeat news.
 >
 > **Look for replies I am waiting on.** Run a separate search for these every time. Open each message before you report it. Say who wrote, what they want and by when. Put these first.
 >
@@ -49,5 +49,5 @@ This sample is made up.
 
 - It started with two inboxes and four runs a day. Now it reads one inbox three times a day.
 - Searching only the main tab was not enough. Real replies can sit in archived mail or in another tab.
-- It used to start from a fixed time, like 9 AM. Testing showed that one missed run would lose a whole stretch of mail. It should start from the last run that finished.
+- It used to start from a fixed time, like 9 AM. Testing showed that one missed run would lose a whole stretch of mail. Now every run looks back a full day and leaves out what it already told me.
 - I kept the fraud check in every version. A change to who gets paid should be checked directly and never taken from an email.

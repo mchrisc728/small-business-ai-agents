@@ -76,7 +76,7 @@ There are 91 tests. Each agent has one for its original job and more for the thi
 
 The tests were checked too. The rules in the code were broken on purpose, 56 different ways, and the tests caught all 56.
 
-The tests check code on fixed sample data. A simple stand-in plays the part of Claude, so they do not measure how well a model reads a real email or judges a real job posting. The live agents run from their instructions and not from this code. The code is a working model of their rules.
+The tests check code on fixed sample data. A simple stand-in plays the part of Claude, so they do not measure how well a model reads a real email or judges a real job posting. The live agents run from their instructions and not from this code. What the tests showed did go back into the live mail check and role scan. The code is a working model of their rules.
 
 ## How I built them
 
